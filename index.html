@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ekspor Indonesia 2019–2023</title>
+<meta name="description" content="Analisis ekspor Indonesia 2019–2023 dari UN Comtrade: komoditas, negara tujuan, konsentrasi, dan peluang diversifikasi.">
+<script>
+document.documentElement.classList.add('js');
+window.addEventListener('error', function () { document.documentElement.classList.remove('js'); });
+try {
+  var t = localStorage.getItem('tema');
+  if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+  if (t) document.documentElement.setAttribute('data-theme', t);
+} catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="shell">
+  <header class="top" id="top">
+    <a class="brand" href="#ringkasan">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 22 22" width="20" height="20"><rect x="2" y="12" width="5" height="8" rx="1.4" fill="currentColor" opacity=".5"/><rect x="9" y="7" width="5" height="13" rx="1.4" fill="currentColor" opacity=".75"/><rect x="16" y="2" width="5" height="18" rx="1.4" fill="currentColor"/></svg></span>
+      <span class="brand-t"><b>Ekspor Indonesia</b><small>2019–2023 · UN Comtrade</small></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="panel">Menu</button>
+    <div class="panel" id="panel">
+      <nav class="tabs" id="tabsnav" aria-label="Bagian halaman">
+        <span class="tab-ind" id="tabind" aria-hidden="true"></span>
+        <a href="#ringkasan" data-s="ringkasan">Ringkasan</a>
+        <a href="#negara" data-s="negara">Negara tujuan</a>
+        <a href="#komoditas" data-s="komoditas">Komoditas</a>
+        <a href="#peluang" data-s="peluang">Peluang</a>
+        <a href="#temuan" data-s="temuan">Temuan</a>
+        <a href="#metode" data-s="metode">Metode</a>
+      </nav>
+      <div class="tools">
+        <button class="tool" id="tema" type="button" aria-pressed="false">Mode gelap</button>
+        <button class="tool" id="unduh" type="button">Unduh CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="isi">
+    <div class="alert" id="alert" role="alert" hidden></div>
+    <noscript><p class="alert">Halaman ini butuh JavaScript untuk menghitung angka dan menggambar grafik dari file data. Aktifkan JavaScript lalu muat ulang.</p></noscript>
+
+    <!-- RINGKASAN -->
+    <section class="sec" id="ringkasan" aria-labelledby="judul">
+      <div class="head">
+        <p class="kick land" style="--i:0">Proyek analisis data</p>
+        <h1 id="judul" class="rise">Ekspor naik <span id="judul-n">55</span>% dalam empat tahun, tapi makin bergantung pada <span class="cn">China</span>.</h1>
+        <p class="lede land" style="--i:2">Komoditas dan negara tujuan mana yang berubah paling besar, seberapa terkonsentrasi ekspor Indonesia, dan di mana peluang diversifikasinya.</p>
+      </div>
+      <div class="grid">
+        <div class="kpis" id="kpis"><p class="state">Memuat angka…</p></div>
+
+        <article class="pane focal land gauge-tile" style="--i:4" aria-labelledby="g-h">
+          <header class="ph">
+            <h2 id="g-h">Konsentrasi ekspor <button class="info" type="button" aria-label="Apa itu HHI?" aria-describedby="d-hhi" data-tip="HHI: jumlah kuadrat porsi (persen) tiap negara atau komoditas. Skala 0–10.000. Di bawah 1.500 dianggap tidak terkonsentrasi.">i</button></h2>
+            <span id="d-hhi" hidden>HHI: jumlah kuadrat porsi (persen) tiap negara atau komoditas. Skala 0–10.000. Di bawah 1.500 dianggap tidak terkonsentrasi.</span>
+          </header>
+          <div class="seg" id="g-seg" role="group" aria-label="Ukuran konsentrasi"></div>
+          <div class="gauge" id="gauge"><p class="state">Memuat grafik…</p></div>
+          <div class="g-note" id="g-note" aria-live="polite"></div>
+        </article>
+
+        <article class="pane land chart-pane" style="--i:5" aria-labelledby="c-h">
+          <header class="ph wrap-h">
+            <div><h2 id="c-h">Nilai ekspor per tahun</h2><p class="sub" id="c-sub">Miliar USD, nilai nominal</p></div>
+            <div class="seg" id="c-seg" role="group" aria-label="Tampilkan nilai"></div>
+          </header>
+          <div class="plot" id="plot"><p class="state">Memuat grafik…</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- NEGARA -->
+    <section class="sec" id="negara" aria-labelledby="h-neg">
+      <div class="head">
+        <h2 id="h-neg" class="rise">Siapa yang membeli</h2>
+        <p class="lede land" style="--i:1">Pilih tahun untuk melihat 10 negara tujuan terbesar dan seberapa terpusat ekspornya.</p>
+      </div>
+      <div class="seg tabs-year land" id="tabs" role="group" aria-label="Pilih tahun" style="--i:2"></div>
+      <div class="grid">
+        <article class="pane land col7" style="--i:3" aria-labelledby="h-top">
+          <header class="ph"><h3 id="h-top">10 negara tujuan terbesar, 2023</h3></header>
+          <div class="bars" id="bars-neg" aria-live="polite"><p class="state">Memuat grafik…</p></div>
+        </article>
+        <article class="pane land col5" style="--i:4" aria-labelledby="h-cn">
+          <header class="ph"><h3 id="h-cn">Porsi <span class="cn">China</span> per tahun</h3></header>
+          <div class="chart small" id="china"><p class="state">Memuat grafik…</p></div>
+          <dl class="conc" id="conc"></dl>
+        </article>
+        <article class="pane land col12" style="--i:5" aria-labelledby="h-heat">
+          <header class="ph wrap-h"><div><h3 id="h-heat">Peta porsi negara tujuan</h3><p class="sub">Persen dari total ekspor, 8 negara terbesar di 2023. Makin pekat, makin besar porsinya.</p></div></header>
+          <div class="table-wrap" tabindex="0" role="region" aria-labelledby="h-heat">
+            <table class="heat" id="heat"><tbody><tr><td class="state">Memuat tabel…</td></tr></tbody></table>
+          </div>
+          <ul class="scale" aria-label="Skala warna">
+            <li><i class="l0" aria-hidden="true"></i>di bawah 1%</li>
+            <li><i class="l1" aria-hidden="true"></i>1–3%</li>
+            <li><i class="l2" aria-hidden="true"></i>3–6%</li>
+            <li><i class="l3" aria-hidden="true"></i>6–12%</li>
+            <li><i class="l4" aria-hidden="true"></i>12% ke atas</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- KOMODITAS -->
+    <section class="sec" id="komoditas" aria-labelledby="h-kom">
+      <div class="head">
+        <h2 id="h-kom" class="rise">Apa yang dijual</h2>
+        <p class="lede land" style="--i:1">10 kelompok komoditas (HS 2-digit) terbesar pada 2023, dengan porsi dan pertumbuhan rata-rata per tahun (CAGR) sejak 2019. Toska menandai besi-baja dan nikel.</p>
+      </div>
+      <div class="grid">
+        <article class="pane land col5" style="--i:2" aria-labelledby="h-don">
+          <header class="ph"><h3 id="h-don">Komposisi ekspor 2023</h3></header>
+          <div class="donut-wrap" id="donut"><p class="state">Memuat grafik…</p></div>
+        </article>
+        <article class="pane land col7" style="--i:3" aria-labelledby="h-topk">
+          <header class="ph"><h3 id="h-topk">10 komoditas terbesar</h3></header>
+          <div class="bars bars-kom" id="bars-kom"><p class="state">Memuat grafik…</p></div>
+          <p class="foot-note" id="kom-note"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PELUANG -->
+    <section class="sec" id="peluang" aria-labelledby="h-pel">
+      <div class="head">
+        <h2 id="h-pel" class="rise">Kandidat diversifikasi</h2>
+        <p class="lede land" style="--i:1">Nilai ekspor 2019 minimal 100 juta USD dan porsi 2023 di bawah 3%, diurutkan dari CAGR tertinggi. Batas nilai awal dipakai agar lonjakan dari angka yang sangat kecil tidak ikut terhitung.</p>
+      </div>
+      <article class="pane land table-pane" style="--i:2" aria-labelledby="h-pel">
+        <header class="ph wrap-h"><div class="seg" id="f-seg" role="group" aria-label="Saring kandidat"></div></header>
+        <p class="swipe">Geser tabel ke samping untuk melihat nilai, CAGR, dan porsi.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel kandidat diversifikasi">
+          <table id="tabel">
+            <caption class="sr">Kandidat diversifikasi ekspor</caption>
+            <thead><tr>
+              <th scope="col">HS</th><th scope="col">Komoditas</th>
+              <th scope="col" class="num">2019 (juta USD)</th><th scope="col" class="num">2023 (juta USD)</th>
+              <th scope="col" class="num">Tambahan</th><th scope="col" class="num">CAGR</th><th scope="col" class="num">Porsi 2023</th><th scope="col">Catatan</th>
+            </tr></thead>
+            <tbody><tr><td colspan="8" class="state">Memuat tabel…</td></tr></tbody>
+          </table>
+        </div>
+      </article>
+      <p class="foot-note land" style="--i:3"><i class="sw sw-ni" aria-hidden="true"></i>Nikel dan kimia anorganik kemungkinan terkait hilirisasi nikel. Itu dugaan, belum dibuktikan di level HS 4-digit, jadi jangan dibaca sebagai diversifikasi baru.</p>
+    </section>
+
+    <!-- TEMUAN -->
+    <section class="sec" id="temuan" aria-labelledby="h-tem">
+      <div class="head"><h2 id="h-tem" class="rise">Temuan</h2></div>
+      <div class="finds" id="finds"><p class="state">Memuat temuan…</p></div>
+      <aside class="open-q land" style="--i:3" aria-labelledby="h-q">
+        <span class="q" aria-hidden="true">?</span>
+        <div>
+          <h3 id="h-q">Belum terbukti dari data ini</h3>
+          <p>Apakah naiknya porsi <span class="cn">China</span> berasal dari nikel dan baja. Untuk menguji itu perlu data komoditas per negara tujuan, yaitu unduhan Comtrade HS 72 dan 75 untuk semua mitra.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- METODE -->
+    <section class="sec" id="metode" aria-labelledby="h-met">
+      <div class="head"><h2 id="h-met" class="rise">Metode dan limitasi</h2></div>
+      <article class="pane land notes-pane" style="--i:1" aria-labelledby="h-met">
+        <ul class="notes">
+          <li>Nilai ekspor dalam USD nominal, jadi lonjakan harga komoditas 2021–2022 ikut masuk dan belum dipisah dari volume.</li>
+          <li>Komoditas memakai kode HS 2-digit. Lima nama bab berubah pada revisi HS 2022; kodenya sama, jadi digabung per kode dengan nama terbaru.</li>
+          <li>Mitra "Areas, nes" diberi label "Tidak teridentifikasi". "Other Asia, nes" diberi label "Taiwan (Other Asia, nes)", sesuai pemakaian umum di data Comtrade.</li>
+          <li>Baris total "World" dibuang sebelum menghitung porsi per negara supaya tidak terhitung dua kali.</li>
+          <li>HHI dihitung dari jumlah kuadrat porsi (persen); skala 0–10.000, di bawah 1.500 dianggap tidak terkonsentrasi.</li>
+          <li>Pembanding resmi dari BPS belum dipakai. Selisih Comtrade dan BPS belum diperiksa.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Sumber: UN Comtrade, laporan Indonesia, arus ekspor, tahunan 2019–2023. Data dibersihkan dan dianalisis di R (tidyverse); halaman ini menghitung ulang semua angka dari file bersih.</p>
+  </footer>
+</div>
+
+<div class="tip" id="tip" aria-hidden="true" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
