@@ -2,3 +2,12 @@
 .RData
 .Rproj.user/
 .DS_Store
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.netlify/
+.vercel/
